@@ -37,23 +37,17 @@ describe('Customer Details', () => {
   });
 
   it('should render first name input', () => {
-    const input = element.shadowRoot.querySelector(
-      '#first_name'
-    );
+    const input = element.shadowRoot.querySelector('#first_name');
     expect(input).to.exist;
   });
 
   it('should render last name input', () => {
-    const input = element.shadowRoot.querySelector(
-      '#last_name'
-    );
+    const input = element.shadowRoot.querySelector('#last_name');
     expect(input).to.exist;
   });
 
   it('should render date of birth input', () => {
-    const input = element.shadowRoot.querySelector(
-      '#dateof_birth'
-    );
+    const input = element.shadowRoot.querySelector('#dateof_birth');
     expect(input).to.exist;
   });
 
@@ -63,37 +57,27 @@ describe('Customer Details', () => {
   });
 
   it('should render mobile number input', () => {
-    const input = element.shadowRoot.querySelector(
-      '#mobile_number'
-    );
+    const input = element.shadowRoot.querySelector('#mobile_number');
     expect(input).to.exist;
   });
 
   it('should render monthly salary input', () => {
-    const input = element.shadowRoot.querySelector(
-      '#monthly_salary'
-    );
+    const input = element.shadowRoot.querySelector('#monthly_salary');
     expect(input).to.exist;
   });
 
   it('should render previous EMI input', () => {
-    const input = element.shadowRoot.querySelector(
-      '#EMIs_amount'
-    );
+    const input = element.shadowRoot.querySelector('#EMIs_amount');
     expect(input).to.exist;
   });
 
   it('should render terms checkbox group', () => {
-    const checkbox = element.shadowRoot.querySelector(
-      'lion-checkbox-group'
-    );
+    const checkbox = element.shadowRoot.querySelector('lion-checkbox-group');
     expect(checkbox).to.exist;
   });
 
   it('should render Previous button', () => {
-    const buttons = element.shadowRoot.querySelectorAll(
-      'lion-button'
-    );
+    const buttons = element.shadowRoot.querySelectorAll('lion-button');
     expect(buttons.length).to.equal(2);
   });
 
