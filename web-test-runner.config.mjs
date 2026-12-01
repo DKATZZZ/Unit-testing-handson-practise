@@ -5,6 +5,9 @@ export default /** @type {import("@web/test-runner").TestRunnerConfig} */ ({
   files: 'test/**/*.test.js',
   nodeResolve: true,
   browsers: [chromeLauncher({ launchOptions: { args: ['--no-sandbox'] } })],
+  coverageConfig: {
+    reporters: ['text'],
+  },
 
   /** Compile JS for older browsers. Requires @web/dev-server-esbuild plugin */
   // esbuildTarget: 'auto',
