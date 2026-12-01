@@ -24,7 +24,6 @@ describe('Success screen ', () => {
 
   it('should render the success heading', () => {
     const heading = element.shadowRoot.querySelector('h2');
-
     expect(heading).to.exist;
     expect(heading.textContent).to.include('!!!');
   });

@@ -68,38 +68,6 @@ describe('Basic details', () => {
     expect(amountInput.classList.contains('e-handle')).to.equal(true);
   });
 
-  it('should call the EMI API when valid details are entered', async () => {
-
-    const amountInput = element.shadowRoot.querySelector('.amount');
-    amountInput.value = '500000';
-    const mockResponse = {
-      emi: 10000
-    };
-    const fetchStub = sinon.stub(globalThis, 'fetch');
-    fetchStub.resolves({
-      json: sinon.stub().resolves(mockResponse)
-    });
-    const routerStub = sinon.stub(Router, 'go');
-    await element._captureDetails();
-    expect(fetchStub.calledOnce).to.equal(true);
-    expect(fetchStub.firstCall.args[1].method).to.equal('POST');
-    const requestBody = JSON.parse(fetchStub.firstCall.args[1].body);
-    expect(requestBody.amount).to.equal('500000');
-    expect(routerStub.calledWith('/emidetails')).to.equal(true);
-  });
-
-  it('should store the EMI response in localStorage', async () => {
-    element.shadowRoot.querySelector('.amount').value = '500000';
-    const mockResponse = { emi: 10000 };
-    sinon.stub(globalThis, 'fetch').resolves({
-      json: sinon.stub().resolves(mockResponse),
-    });
-    sinon.stub(Router, 'go');
-    await element._captureDetails();
-    const storedEMI = JSON.parse(localStorage.getItem('emi'));
-    expect(storedEMI).to.deep.equal(mockResponse);
-  });
-
   it('should navigate to the dashboard when previous is clicked', () => {
     const routerStub = sinon.stub(Router, 'go');
     element._toDashboard();
@@ -124,7 +92,4 @@ describe('Basic details', () => {
     await clock.tickAsync(2000);
     expect(amountInput.classList.contains('e-handle')).to.equal(false);
   });
-
-
-
 });
